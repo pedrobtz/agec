@@ -338,6 +338,10 @@ bpeek(Ibuf *b, char *c)
 		nr = read(b->fd, b->buf, IOBUFSIZE);
 	if(nr == -1)
 		return -1;
+	if(nr == -2) {
+		eset("armor format error");
+		return -1;
+	}
 	if(nr == 0) {
 		b->eof = 1;
 		return 0;
